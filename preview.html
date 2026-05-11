@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilbert Water Heater Repair - Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           CSS Variables & Tokens
+           ========================================================================== */
+           :root {
+            /* Colors */
+            --clr-primary-dark: #0a192f; /* Dark Blue */
+            --clr-primary-blue: #112240; /* Slightly lighter blue for cards */
+            --clr-accent-orange: #f97316; /* Vibrant Orange for CTA */
+            --clr-accent-orange-hover: #ea580c;
+            --clr-white: #ffffff;
+            --clr-text-main: #334155; /* Slate */
+            --clr-text-light: #94a3b8;
+            --clr-background: #f8fafc;
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease-in-out;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            /* Layout */
+            --container-width: 1200px;
+        }
+
+        /* ==========================================================================
+           Reset & Base Styles
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-primary);
+            color: var(--clr-text-main);
+            background-color: var(--clr-background);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--clr-primary-dark);
+            margin-top: 0;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            color: var(--clr-accent-orange);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--clr-primary-dark);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .screen-reader-text {
+            border: 0;
+            clip: rect(1px, 1px, 1px, 1px);
+            clip-path: inset(50%);
+            height: 1px;
+            margin: -1px;
+            overflow: hidden;
+            padding: 0;
+            position: absolute !important;
+            width: 1px;
+            word-wrap: normal !important;
+        }
+
+        /* ==========================================================================
+           Buttons
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--clr-accent-orange);
+            color: var(--clr-white);
+            box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.39);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--clr-accent-orange-hover);
+            color: var(--clr-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--clr-primary-dark);
+            color: var(--clr-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--clr-primary-blue);
+            color: var(--clr-white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--clr-white);
+            border: 2px solid var(--clr-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--clr-white);
+            color: var(--clr-primary-dark);
+        }
+
+        /* ==========================================================================
+           Header & Navigation
+           ========================================================================== */
+        .site-topbar {
+            background-color: var(--clr-primary-blue);
+            color: var(--clr-white);
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar-phone {
+            color: var(--clr-white);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topbar-phone:hover {
+            color: var(--clr-accent-orange);
+        }
+
+        .site-header {
+            background-color: var(--clr-white);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 100;
+            transition: all var(--transition-fast);
+        }
+
+        .site-header.is-sticky {
+            position: sticky;
+            top: 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .site-title {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .site-title a {
+            color: var(--clr-primary-dark);
+        }
+
+        .site-title .accent {
+            color: var(--clr-accent-orange);
+        }
+
+        .main-navigation {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .main-navigation ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-navigation li {
+            position: relative;
+        }
+
+        /* Dropdown Sub-menu */
+        .main-navigation .sub-menu {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--clr-white);
+            box-shadow: var(--shadow-md);
+            min-width: 260px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all var(--transition-fast);
+            flex-direction: column;
+            gap: 0;
+            padding: 10px 0;
+            z-index: 100;
+            border-radius: 4px;
+            border-top: 3px solid var(--clr-accent-orange);
+        }
+
+        .main-navigation li:hover > .sub-menu,
+        .main-navigation li.focus > .sub-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .main-navigation .sub-menu li {
+            width: 100%;
+        }
+
+        .main-navigation .sub-menu a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            color: var(--clr-text-main);
+            font-weight: 500;
+        }
+
+        .main-navigation .sub-menu a:hover {
+            background-color: var(--clr-background);
+            color: var(--clr-accent-orange);
+        }
+
+        .menu-item-has-children > a::after {
+            content: '▾';
+            margin-left: 6px;
+            font-size: 0.8em;
+        }
+
+        .dropdown-toggle {
+            display: none;
+        }
+
+        .main-navigation a {
+            color: var(--clr-primary-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .main-navigation a:hover {
+            color: var(--clr-accent-orange);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .hamburger {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--clr-primary-dark);
+            position: relative;
+        }
+
+        .hamburger::before, .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 3px;
+            background-color: var(--clr-primary-dark);
+            left: 0;
+        }
+
+        .hamburger::before { top: -8px; }
+        .hamburger::after { bottom: -8px; }
+
+        .mobile-sticky-call {
+            display: none;
+        }
+
+        /* ==========================================================================
+           Footer
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--clr-primary-dark);
+            color: var(--clr-text-light);
+            margin-top: auto;
+        }
+
+        .footer-top {
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            color: var(--clr-white);
+            margin-bottom: 15px;
+        }
+
+        .footer-logo .accent {
+            color: var(--clr-accent-orange);
+        }
+
+        .footer-badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .footer-badges .badge {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--clr-white);
+        }
+
+        .widget-title {
+            color: var(--clr-white);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-widget ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-widget ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-widget a {
+            color: var(--clr-text-light);
+        }
+
+        .footer-widget a:hover {
+            color: var(--clr-accent-orange);
+        }
+
+        .contact-list li {
+            margin-bottom: 15px;
+        }
+
+        .site-info {
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        .info-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-inner p { margin: 0; }
+
+        .legal-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* ==========================================================================
+           Mobile Adjustments
+           ========================================================================== */
+        @media (max-width: 991px) {
+            .main-navigation ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--clr-white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-md);
+                gap: 15px;
+            }
+
+            .main-navigation.toggled ul {
+                display: flex;
+            }
+
+            /* Mobile Sub-menu */
+            .main-navigation .sub-menu {
+                position: static;
+                box-shadow: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                padding-left: 15px;
+                background: transparent;
+                border-top: none;
+                width: 100%;
+            }
+            
+            .main-navigation .sub-menu.toggled {
+                display: flex;
+            }
+
+            .dropdown-toggle {
+                display: block;
+                background: transparent;
+                border: none;
+                position: absolute;
+                right: 0;
+                top: 0;
+                padding: 5px 20px;
+                font-size: 1.2rem;
+                color: var(--clr-primary-dark);
+                cursor: pointer;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-cta {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-topbar {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-sticky-call {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background-color: var(--clr-accent-orange);
+                color: var(--clr-white);
+                padding: 15px;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                font-family: var(--font-heading);
+                font-weight: 700;
+                font-size: 1.1rem;
+                z-index: 1000;
+                box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            }
+            
+            .mobile-sticky-call:hover {
+                color: var(--clr-white);
+                background-color: var(--clr-accent-orange-hover);
+            }
+
+            body {
+                padding-bottom: 60px;
+            }
+        }
+
+        /* Front Page Specific Styles */
+        .hero-section {
+            background-size: cover;
+            background-position: center;
+            color: var(--clr-white);
+            padding: 120px 0;
+            text-align: center;
+        }
+        .hero-subtitle { font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--clr-accent-orange); }
+        .hero-title { font-size: 3.5rem; color: var(--clr-white); margin: 20px 0; }
+        .hero-desc { font-size: 1.2rem; margin-bottom: 30px; }
+        .hero-actions { display: flex; gap: 20px; justify-content: center; }
+        
+        .trust-section { background: var(--clr-white); padding: 40px 0; border-bottom: 1px solid #eee; }
+        .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+        .trust-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .trust-item h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        
+        .section-padding { padding: 80px 0; }
+        .section-header { margin-bottom: 50px; }
+        .text-center { text-align: center; }
+        .bg-light { background-color: var(--clr-background); }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card { background: var(--clr-white); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition-smooth); }
+        .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .service-card-img { height: 200px; background-size: cover; background-position: center; }
+        .service-card-content { padding: 25px; }
+        .service-link { font-weight: 600; }
+        .mt-40 { margin-top: 40px; }
+        
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .check-list { list-style: none; padding: 0; }
+        .check-list li { position: relative; padding-left: 30px; margin-bottom: 15px; }
+        .check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--clr-accent-orange); font-weight: bold; }
+        .rounded-img { border-radius: 12px; }
+        .shadow-lg { box-shadow: var(--shadow-lg); }
+        .mt-20 { margin-top: 20px; }
+        
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center; }
+        .step-card { padding: 30px; background: var(--clr-white); border-radius: 8px; box-shadow: var(--shadow-sm); position: relative; }
+        .step-number { width: 50px; height: 50px; background: var(--clr-accent-orange); color: var(--clr-white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 20px; }
+        
+        .faq-accordion { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--clr-white); margin-bottom: 15px; border-radius: 6px; box-shadow: var(--shadow-sm); overflow: hidden; }
+        .faq-question { width: 100%; text-align: left; padding: 20px; background: none; border: none; font-size: 1.1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--clr-primary-dark); font-family: var(--font-heading); }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .faq-item.active .faq-answer { padding-bottom: 20px; max-height: 500px; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-icon { transition: transform 0.3s; font-size: 1.5rem; }
+
+        .final-cta { background-color: var(--clr-primary-blue); color: var(--clr-white); padding: 80px 0; }
+        .final-cta h2 { color: var(--clr-white); font-size: 2.5rem; }
+        .final-cta p { font-size: 1.2rem; margin-bottom: 30px; }
+
+        @media (max-width: 991px) {
+            .trust-grid { grid-template-columns: 1fr 1fr; }
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-actions { flex-direction: column; }
+            .services-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .trust-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="page" class="site">
+    <!-- Topbar -->
+    <div class="site-topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-left">
+                <span class="trust-badge">⭐ 5-Star Rated Service in Gilbert, AZ</span>
+            </div>
+            <div class="topbar-right">
+                <a href="tel:4805551234" class="topbar-phone">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg>
+                    (480) 555-1234
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="masthead" class="site-header sticky-header">
+        <div class="container header-inner">
+            <div class="site-branding">
+                <h1 class="site-title"><a href="#" rel="home">Gilbert <span class="accent">Water Heater</span> Repair</a></h1>
+            </div>
+
+            <nav id="site-navigation" class="main-navigation">
+                <button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false">
+                    <span class="hamburger"></span>
+                </button>
+                <div class="menu-container">
+                    <ul id="primary-menu" class="menu">
+                        <li><a href="preview.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li class="menu-item-has-children"><a href="#">Services</a>
+                            <ul class="sub-menu">
+                                <li><a href="installation.html">Water Heater Installation</a></li>
+                                <li><a href="replacement.html">Water Heater Replacement</a></li>
+                                <li><a href="maintenance.html">Water Heater Maintenance</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Service Areas</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="header-cta">
+                    <a href="contact.html" class="btn btn-primary">Book Service</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Sticky Call Button -->
+    <a href="tel:4805551234" class="mobile-sticky-call">
+        <span>Emergency Service: Call Now</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg>
+    </a>
+
+    <!-- Main Content -->
+    <main id="primary" class="site-main">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" style="background-image: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1920&q=80');">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <span class="hero-subtitle">Gilbert's Trusted Plumbers</span>
+                    <h1 class="hero-title">Fast & Reliable Water Heater Repair in Gilbert</h1>
+                    <p class="hero-desc">Same-Day Service • Licensed Technicians • Affordable Pricing</p>
+                    <div class="hero-actions">
+                        <a href="tel:4805551234" class="btn btn-primary">Call Now: (480) 555-1234</a>
+                        <a href="#" class="btn btn-outline">Get Free Estimate</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST SECTION -->
+        <section class="trust-section">
+            <div class="container trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon">⏱️</div>
+                    <h3>Same-Day Service</h3>
+                    <p>We arrive fast to get your hot water back on.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">🛡️</div>
+                    <h3>Licensed & Insured</h3>
+                    <p>Professional, background-checked technicians.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">💰</div>
+                    <h3>Upfront Pricing</h3>
+                    <p>No hidden fees, ever. Know the price before we start.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">⭐</div>
+                    <h3>5-Star Rated</h3>
+                    <p>Hundreds of happy customers in the East Valley.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES OVERVIEW -->
+        <section class="services-overview section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Expert Water Heater Services in Gilbert</h2>
+                    <p>From quick repairs to complete replacements, our licensed technicians handle it all.</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-card-img" style="background-image: url('https://images.unsplash.com/photo-1505798577917-a65157d3320a?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="service-card-content">
+                            <h3>Water Heater Repair</h3>
+                            <p>No hot water? Leaking tank? We diagnose and fix issues fast.</p>
+                            <a href="#" class="service-link">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-img" style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="service-card-content">
+                            <h3>Water Heater Replacement</h3>
+                            <p>Upgrade to a modern, energy-efficient system with our seamless installation.</p>
+                            <a href="#" class="service-link">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-img" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="service-card-content">
+                            <h3>Tankless Water Heaters</h3>
+                            <p>Enjoy endless hot water and lower energy bills with a tankless system.</p>
+                            <a href="#" class="service-link">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-40">
+                    <a href="#" class="btn btn-secondary">View All Services</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="why-choose-us section-padding bg-light">
+            <div class="container why-grid">
+                <div class="why-content">
+                    <h2>Why Choose Gilbert Water Heater Repair?</h2>
+                    <p>We are a locally owned and operated business dedicated to providing the highest quality plumbing services to our neighbors in Gilbert, AZ.</p>
+                    <ul class="check-list">
+                        <li><strong>Local Experts:</strong> We know Gilbert's hard water issues.</li>
+                        <li><strong>Emergency Service:</strong> Available 24/7 when you need us most.</li>
+                        <li><strong>Guaranteed Work:</strong> We stand behind our repairs and installations.</li>
+                        <li><strong>Clean & Respectful:</strong> We leave your home cleaner than we found it.</li>
+                    </ul>
+                    <a href="about.html" class="btn btn-primary mt-20">More About Us</a>
+                </div>
+                <div class="why-image">
+                    <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=800&q=80" alt="Professional Plumber in Gilbert" class="rounded-img shadow-lg">
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="how-it-works section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>How It Works</h2>
+                    <p>Getting your hot water back is easy as 1-2-3.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Contact Us</h3>
+                        <p>Call or book online. We'll schedule a time that works for you.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Get an Estimate</h3>
+                        <p>Our technician inspects the issue and provides a clear, upfront quote.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Job Completed</h3>
+                        <p>We fix the problem right the first time, restoring your hot water fast.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="faq-section section-padding bg-light">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question">How long does a water heater last in Gilbert? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Due to the hard water in Gilbert, traditional tank water heaters typically last 8 to 12 years. Regular maintenance like flushing the tank can extend its lifespan.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Why is my water heater leaking? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Leaks can be caused by a faulty temperature and pressure (T&P) relief valve, loose connections, or internal corrosion. If the tank itself is rusted and leaking, it usually requires replacement.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Do you offer emergency water heater repair? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Yes, we offer emergency repair services in Gilbert and surrounding areas to get your hot water restored as quickly as possible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="final-cta">
+            <div class="container cta-inner text-center">
+                <h2>Need Water Heater Service in Gilbert?</h2>
+                <p>Don't wait! Contact our experts today for fast, affordable service.</p>
+                <a href="tel:4805551234" class="btn btn-primary btn-lg">Call Now: (480) 555-1234</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="colophon" class="site-footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                
+                <div class="footer-widget brand-widget">
+                    <h2 class="footer-logo">Gilbert <span class="accent">Water Heater</span> Repair</h2>
+                    <p>Providing fast, reliable, and affordable water heater repair, installation, and maintenance services to homeowners and businesses in Gilbert, AZ and surrounding areas.</p>
+                    <div class="footer-badges">
+                        <span class="badge">✓ Licensed</span>
+                        <span class="badge">✓ Insured</span>
+                        <span class="badge">✓ 24/7 Emergency</span>
+                    </div>
+                </div>
+
+                <div class="footer-widget links-widget">
+                    <h3 class="widget-title">Quick Links</h3>
+                    <ul>
+                        <li><a href="preview.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Service Areas</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget links-widget">
+                    <h3 class="widget-title">Our Services</h3>
+                    <ul>
+                        <li><a href="installation.html">Water Heater Installation</a></li>
+                        <li><a href="replacement.html">Water Heater Replacement</a></li>
+                        <li><a href="maintenance.html">Water Heater Maintenance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget contact-widget">
+                    <h3 class="widget-title">Contact Us</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <strong>Phone:</strong> <a href="tel:4805551234">(480) 555-1234</a>
+                        </li>
+                        <li>
+                            <strong>Email:</strong> <a href="mailto:service@gilbertwaterheaterrepair.com">service@gilbertwaterheaterrepair.com</a>
+                        </li>
+                        <li>
+                            <strong>Service Area:</strong> Gilbert, Mesa, Chandler, Tempe, Queen Creek, Apache Junction
+                        </li>
+                        <li>
+                            <strong>Hours:</strong> Mon-Sun: 24/7 Emergency Service
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="site-info">
+            <div class="container info-inner">
+                <p>&copy; 2026 Gilbert Water Heater Repair. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.querySelector('.main-navigation');
+
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('toggled');
+                const expanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+                menuToggle.setAttribute('aria-expanded', !expanded);
+            });
+        }
+
+        // Mobile Dropdown Sub-menu Toggle
+        const dropdownParents = document.querySelectorAll('.menu-item-has-children');
+        dropdownParents.forEach(parent => {
+            const toggleBtn = document.createElement('button');
+            toggleBtn.classList.add('dropdown-toggle');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.innerHTML = '▾';
+            parent.insertBefore(toggleBtn, parent.querySelector('.sub-menu'));
+
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const submenu = parent.querySelector('.sub-menu');
+                submenu.classList.toggle('toggled');
+                const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+                toggleBtn.setAttribute('aria-expanded', !expanded);
+            });
+        });
+
+        // Sticky Header
+        const header = document.querySelector('.site-header');
+        if (header) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('is-sticky');
+                } else {
+                    header.classList.remove('is-sticky');
+                }
+            });
+        }
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        if (faqItems.length > 0) {
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Close others
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.faq-icon').textContent = '+';
+                        }
+                    });
+
+                    // Toggle current
+                    item.classList.toggle('active');
+                    const icon = item.querySelector('.faq-icon');
+                    if (item.classList.contains('active')) {
+                        icon.textContent = '-';
+                    } else {
+                        icon.textContent = '+';
+                    }
+                });
+            });
+        }
+    });
+</script>
+</body>
+</html>

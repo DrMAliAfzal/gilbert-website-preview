@@ -1,0 +1,17 @@
+/*
+Theme Name: Gilbert Water Heater Repair
+Theme URI: https://example.com/
+Author: Antigravity
+Author URI: https://example.com/
+Description: A premium, modern, high-converting local service business WordPress theme for water heater repair in Gilbert, AZ.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: gilbert-whr
+Tags: local-business, custom-colors, responsive-layout, portfolio
+*/
+
+/*
+ * Note: Main styles are enqueued via functions.php and located in assets/css/main.css.
+ * Do not add styles here directly unless necessary for WP admin overrides.
+ */
